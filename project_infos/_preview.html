@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<!-- Made with Open Code (AI) for the world -->
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview – Reboot Chain (with password)</title>
+  <style>
+    :root { --accent:#f59e0b; --bg:#1b1d23; --surface:#24262e; --surface-2:#2d303a;
+            --border:#3a3d48; --text:#e6e9ee; --text-muted:#8a90a0;
+            --ok:#2cc05a; --warn:#f97316; --bad:#c23b3b; --blue:#38bdf8; }
+    html[data-theme="light"] { --bg:#eef1f7; --surface:#ffffff; --surface-2:#f6f8fc;
+            --border:#d4d9e2; --text:#1d2430; --text-muted:#5f6b7a; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:18px; background:var(--bg); color:var(--text);
+           font-family:"Segoe UI", system-ui, sans-serif; }
+    .pv-label { margin:0 0 8px; font-size:.85rem; opacity:.8; }
+    .pv-section { max-width:860px; margin:0 auto 30px; }
+    .page-header { position:relative; padding:16px 20px; background:var(--surface);
+        border:1px solid var(--border); border-radius:12px; margin-bottom:14px; }
+    .page-title { margin:0; font-size:1.3rem; }
+    .header-actions { position:absolute; right:14px; top:14px; display:flex; gap:8px; }
+    .gear { width:34px; height:34px; border:1px solid var(--border); border-radius:8px;
+        display:inline-flex; align-items:center; justify-content:center; background:var(--surface-2); }
+    .chain-bar { display:flex; align-items:center; gap:12px; margin-bottom:16px; flex-wrap:wrap; }
+    .chain-btn { font-family:inherit; font-size:1rem; font-weight:600; color:#fff;
+        background:var(--accent); border:2px solid #c9780a; border-radius:10px;
+        padding:.7rem 1.4rem; box-shadow:0 4px 18px rgba(245,158,11,.25); }
+    .chain-status { color:var(--text-muted); font-size:.9rem; }
+    .device-card { display:flex; align-items:center; justify-content:space-between;
+        gap:14px; padding:14px 16px; margin-bottom:10px; background:var(--surface);
+        border:1px solid var(--border); border-radius:12px; flex-wrap:wrap; }
+    .device-name { margin:0; font-size:1rem; flex:1 1 200px; }
+    .device-status, .btn-group { display:flex; align-items:center; gap:8px; }
+    .status-dot { width:14px; height:14px; border-radius:50%; display:inline-block; }
+    .status-online .status-dot { background:var(--ok); }
+    .status-offline .status-dot { background:var(--bad); }
+    .status-waiting .status-dot { background:var(--warn); }
+    .status-pinged .status-dot { background:var(--blue); }
+    .status-text { font-size:.9rem; color:var(--text-muted); }
+    input[type=submit].reboot-row-btn {
+        font-family:inherit; font-weight:600; font-size:.95rem;
+        background:var(--surface-2); color:var(--text);
+        border:2px solid var(--warn); border-radius:8px; padding:.55rem 1.2rem; }
+    .reboot-icon { width:48px; height:48px; border-radius:8px; border:2px solid #f59e0b;
+        display:inline-flex; align-items:center; justify-content:center;
+        background:var(--surface-2); }
+    .reboot-icon img { width:26px; height:26px; }
+    .footer { text-align:center; padding:14px; color:var(--text-muted); font-size:.82rem; }
+    .sett-tabs { display:flex; gap:.5rem; margin-bottom:14px; flex-wrap:wrap; }
+    .sett-tab { padding:.45rem .9rem; border:1px solid var(--border); border-radius:8px;
+        background:transparent; color:var(--text-muted); font-size:.95rem; }
+    .sett-tab.is-active { border-color:var(--accent); color:var(--accent); }
+    .sett-row { background:var(--surface); border:1px solid var(--border);
+        border-radius:12px; padding:12px 14px; margin-bottom:10px; }
+    .sett-row .row-title { font-weight:600; font-size:.95rem; }
+    .field-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px; }
+    .field-grid label { display:flex; flex-direction:column; gap:4px; font-size:.85rem; }
+    .field-grid input, .field-grid select { background:var(--surface-2); color:var(--text);
+        border:1px solid var(--border); border-radius:6px; padding:.5rem .6rem;
+        font-family:inherit; font-size:.9rem; }
+    .field-hint { font-size:.78rem; color:var(--text-muted); margin:2px 0 0; }
+    .type-pill { font-size:.72rem; padding:2px 8px; border-radius:999px;
+        border:1px solid var(--border); color:var(--text-muted); margin-left:8px; }
+  </style>
+</head>
+<body>
+
+  <p class="pv-label"><strong>UI 1 · Dashboard</strong> (RebootChain/index.php, password protected admin/admin) – chain button at the very top, per-device reboot buttons always visible, status refreshed every 5 s (kontaktiert → offline → warte → online).</p>
+  <div class="pv-section">
+    <div class="page-header">
+      <h1 class="page-title">Reboot Chain</h1>
+      <div class="header-actions">
+        <span class="gear">⚙</span>
+        <span class="gear">◑</span>
+      </div>
+    </div>
+
+    <div class="chain-bar">
+      <button type="button" class="chain-btn">Reboot chain now</button>
+      <span class="chain-status">Chain is running → Router</span>
+    </div>
+
+    <div class="device-card">
+      <h3 class="device-name">FritzBox 7590 <span class="type-pill">FritzBox</span></h3>
+      <div class="device-status status-online"><span class="status-dot"></span><span class="status-text">online</span></div>
+      <span class="reboot-icon" title="Reboot"><img alt="" src="data:image/svg+xml;base64,PCEtLSBNYWRlIHdpdGggT3BlbiBDb2RlIChBSSkgZm9yIHRoZSB3b3JsZCAtLT4KPCEtLSBSZWxvYWQgLyByZWZyZXNoIGNpcmN1bGFyIGFycm93IGljb24gKHNpbmdsZSBibGFjayBwaWN0b2dyYXBoIHBhdGgsCiAgICAgc28gdGhlIHNldHRpbmdzIHBhZ2UgY2FuIGludmVydCBpdCBmb3IgdGhlIGRhcmsgdGhlbWUpLgogICAgIE9yaWdpbmFsOiAiUmVsb2FkIiBieSBBcnRodXIgS2F6YWlzLCAiV2F2ZSBPdmFsIEludGVyZmFjZSBJY29ucyIKICAgICBwYWNrLCBzdmdyZXBvLmNvbS9zdmcvNDk5NjM5L3JlbG9hZCAtIFBEIExpY2Vuc2UgKHB1YmxpYyBkb21haW4pLAogICAgIG5vIGNvcHlyaWdodCwgZnJlZSB0byB1c2UuIC0tPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj4KICA8cGF0aCBmaWxsPSIjMDAwMDAwIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIKICAgICAgICBkPSJNMTMuNzA3MSAxLjI5Mjg5QzE0LjA5NzYgMS42ODM0MiAxNC4wOTc2IDIuMzE2NTggMTMuNzA3MSAyLjcwNzExTDEyLjQwNTMgNC4wMDg5NkMxNy4xODc3IDQuMjIwODkgMjEgOC4xNjUyNCAyMSAxM0MyMSAxNy45NzA2IDE2Ljk3MDYgMjIgMTIgMjJDNy4wMjk0NCAyMiAzIDE3Ljk3MDYgMyAxM0MzIDEyLjQ0NzcgMy40NDc3MiAxMiA0IDEyQzQuNTUyMjggMTIgNSAxMi40NDc3IDUgMTNDNSAxNi44NjYgOC4xMzQwMSAyMCAxMiAyMEMxNS44NjYgMjAgMTkgMTYuODY2IDE5IDEzQzE5IDkuMjc3NCAxNi4wOTQyIDYuMjMzNDkgMTIuNDI3IDYuMDEyODFMMTMuNzA3MSA3LjI5Mjg5QzE0LjA5NzYgNy42ODM0MiAxNC4wOTc2IDguMzE2NTggMTMuNzA3MSA4LjcwNzExQzEzLjMxNjYgOS4wOTc2MyAxMi42ODM0IDkuMDk3NjMgMTIuMjkyOSA4LjcwNzExTDkuMjkyODkgNS43MDcxMUM5LjEwNTM2IDUuNTE5NTcgOSA1LjI2NTIyIDkgNUM5IDQuNzM0NzggOS4xMDUzNiA0LjQ4MDQzIDkuMjkyODkgNC4yOTI4OUwxMi4yOTI5IDEuMjkyODlDMTIuNjgzNCAwLjkwMjM2OSAxMy4zMTY2IDAuOTAyMzY5IDEzLjcwNzEgMS4yOTI4OVoiIC8+Cjwvc3ZnPg==" /></span>
+    </div>
+
+    <div class="device-card">
+      <h3 class="device-name">Media Server (Ubuntu) <span class="type-pill">Linux (SSH)</span></h3>
+      <div class="device-status status-waiting"><span class="status-dot"></span><span class="status-text">warte</span></div>
+      <span class="reboot-icon" title="Reboot"><img alt="" src="data:image/svg+xml;base64,PCEtLSBNYWRlIHdpdGggT3BlbiBDb2RlIChBSSkgZm9yIHRoZSB3b3JsZCAtLT4KPCEtLSBSZWxvYWQgLyByZWZyZXNoIGNpcmN1bGFyIGFycm93IGljb24gKHNpbmdsZSBibGFjayBwaWN0b2dyYXBoIHBhdGgsCiAgICAgc28gdGhlIHNldHRpbmdzIHBhZ2UgY2FuIGludmVydCBpdCBmb3IgdGhlIGRhcmsgdGhlbWUpLgogICAgIE9yaWdpbmFsOiAiUmVsb2FkIiBieSBBcnRodXIgS2F6YWlzLCAiV2F2ZSBPdmFsIEludGVyZmFjZSBJY29ucyIKICAgICBwYWNrLCBzdmdyZXBvLmNvbS9zdmcvNDk5NjM5L3JlbG9hZCAtIFBEIExpY2Vuc2UgKHB1YmxpYyBkb21haW4pLAogICAgIG5vIGNvcHlyaWdodCwgZnJlZSB0byB1c2UuIC0tPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj4KICA8cGF0aCBmaWxsPSIjMDAwMDAwIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIKICAgICAgICBkPSJNMTMuNzA3MSAxLjI5Mjg5QzE0LjA5NzYgMS42ODM0MiAxNC4wOTc2IDIuMzE2NTggMTMuNzA3MSAyLjcwNzExTDEyLjQwNTMgNC4wMDg5NkMxNy4xODc3IDQuMjIwODkgMjEgOC4xNjUyNCAyMSAxM0MyMSAxNy45NzA2IDE2Ljk3MDYgMjIgMTIgMjJDNy4wMjk0NCAyMiAzIDE3Ljk3MDYgMyAxM0MzIDEyLjQ0NzcgMy40NDc3MiAxMiA0IDEyQzQuNTUyMjggMTIgNSAxMi40NDc3IDUgMTNDNSAxNi44NjYgOC4xMzQwMSAyMCAxMiAyMEMxNS44NjYgMjAgMTkgMTYuODY2IDE5IDEzQzE5IDkuMjc3NCAxNi4wOTQyIDYuMjMzNDkgMTIuNDI3IDYuMDEyODFMMTMuNzA3MSA3LjI5Mjg5QzE0LjA5NzYgNy42ODM0MiAxNC4wOTc2IDguMzE2NTggMTMuNzA3MSA4LjcwNzExQzEzLjMxNjYgOS4wOTc2MyAxMi42ODM0IDkuMDk3NjMgMTIuMjkyOSA4LjcwNzExTDkuMjkyODkgNS43MDcxMUM5LjEwNTM2IDUuNTE5NTcgOSA1LjI2NTIyIDkgNUM5IDQuNzM0NzggOS4xMDUzNiA0LjQ4MDQzIDkuMjkyODkgNC4yOTI4OUwxMi4yOTI5IDEuMjkyODlDMTIuNjgzNCAwLjkwMjM2OSAxMy4zMTY2IDAuOTAyMzY5IDEzLjcwNzEgMS4yOTI4OVoiIC8+Cjwvc3ZnPg==" /></span>
+    </div>
+
+    <div class="device-card">
+      <h3 class="device-name">Printer Web UI <span class="type-pill">manual (URL)</span></h3>
+      <div class="device-status status-offline"><span class="status-dot"></span><span class="status-text">offline</span></div>
+      <span class="reboot-icon" title="Reboot (opens the URL)"><img alt="" src="data:image/svg+xml;base64,PCEtLSBNYWRlIHdpdGggT3BlbiBDb2RlIChBSSkgZm9yIHRoZSB3b3JsZCAtLT4KPCEtLSBSZWxvYWQgLyByZWZyZXNoIGNpcmN1bGFyIGFycm93IGljb24gKHNpbmdsZSBibGFjayBwaWN0b2dyYXBoIHBhdGgsCiAgICAgc28gdGhlIHNldHRpbmdzIHBhZ2UgY2FuIGludmVydCBpdCBmb3IgdGhlIGRhcmsgdGhlbWUpLgogICAgIE9yaWdpbmFsOiAiUmVsb2FkIiBieSBBcnRodXIgS2F6YWlzLCAiV2F2ZSBPdmFsIEludGVyZmFjZSBJY29ucyIKICAgICBwYWNrLCBzdmdyZXBvLmNvbS9zdmcvNDk5NjM5L3JlbG9hZCAtIFBEIExpY2Vuc2UgKHB1YmxpYyBkb21haW4pLAogICAgIG5vIGNvcHlyaWdodCwgZnJlZSB0byB1c2UuIC0tPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj4KICA8cGF0aCBmaWxsPSIjMDAwMDAwIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIKICAgICAgICBkPSJNMTMuNzA3MSAxLjI5Mjg5QzE0LjA5NzYgMS42ODM0MiAxNC4wOTc2IDIuMzE2NTggMTMuNzA3MSAyLjcwNzExTDEyLjQwNTMgNC4wMDg5NkMxNy4xODc3IDQuMjIwODkgMjEgOC4xNjUyNCAyMSAxM0MyMSAxNy45NzA2IDE2Ljk3MDYgMjIgMTIgMjJDNy4wMjk0NCAyMiAzIDE3Ljk3MDYgMyAxM0MzIDEyLjQ0NzcgMy40NDc3MiAxMiA0IDEyQzQuNTUyMjggMTIgNSAxMi40NDc3IDUgMTNDNSAxNi44NjYgOC4xMzQwMSAyMCAxMiAyMEMxNS44NjYgMjAgMTkgMTYuODY2IDE5IDEzQzE5IDkuMjc3NCAxNi4wOTQyIDYuMjMzNDkgMTIuNDI3IDYuMDEyODFMMTMuNzA3MSA3LjI5Mjg5QzE0LjA5NzYgNy42ODM0MiAxNC4wOTc2IDguMzE2NTggMTMuNzA3MSA4LjcwNzExQzEzLjMxNjYgOS4wOTc2MyAxMi42ODM0IDkuMDk3NjMgMTIuMjkyOSA4LjcwNzExTDkuMjkyODkgNS43MDcxMUM5LjEwNTM2IDUuNTE5NTcgOSA1LjI2NTIyIDkgNUM5IDQuNzM0NzggOS4xMDUzNiA0LjQ4MDQzIDkuMjkyODkgNC4yOTI4OUwxMi4yOTI5IDEuMjkyODlDMTIuNjgzNCAwLjkwMjM2OSAxMy4zMTY2IDAuOTAyMzY5IDEzLjcwNzEgMS4yOTI4OVoiIC8+Cjwvc3ZnPg==" /></span>
+    </div>
+
+    <div class="footer">Made with Open Code (AI) for the world</div>
+  </div>
+
+  <p class="pv-label"><strong>UI 1b · Login</strong> (RebootChain/scripts/login.php) – every dashboard/settings visit asks first (standard login admin / admin).</p>
+  <div class="pv-section">
+    <div class="page-header" style="text-align:center">
+      <h1 class="page-title">Sign in</h1>
+      <p class="field-hint" style="margin:8px 0">This interface is password protected. The default is admin / admin.</p>
+      <div class="field-grid" style="max-width:320px; margin:0 auto">
+        <label>Username <input type="text" value="admin"></label>
+        <label>Password <input type="password" value="admin"></label>
+      </div>
+      <div style="margin-top:12px"><button type="button" class="chain-btn">Sign in</button></div>
+    </div>
+  </div>
+
+  <p class="pv-label"><strong>UI 2 · Settings — Devices tab</strong> (order = chain order, arrows move rows; exactly ONE type per device).</p>
+  <div class="pv-section">
+    <div class="sett-tabs">
+      <span class="sett-tab is-active">Devices</span>
+      <span class="sett-tab">Schedule</span>
+      <span class="sett-tab">Server</span>
+      <span class="sett-tab">Access</span>
+      <span class="sett-tab">Translation engine</span>
+    </div>
+    <div class="sett-row">
+      <span class="row-title">FritzBox 7590</span>
+      <div class="field-grid">
+        <label>Name <input type="text" value="FritzBox 7590"></label>
+        <label>Device type
+          <select><option selected>FritzBox</option><option>Linux (SSH, experimental)</option><option>manual (URL)</option></select>
+        </label>
+        <label>IP address <input type="text" value="192.168.0.1"></label>
+        <label>FritzBox user / SSH user <input type="text"></label>
+        <label>Own pause after reboot (seconds) <input type="number" value="0"></label>
+        <label>URL <input type="text" placeholder="https://…"></label>
+      </div>
+      <p class="field-hint">Exactly one: FritzBox device, Linux device (SSH, experimental) or manual device (URL). Manual (URL) devices are skipped in automatic chains - a manual chain opens their URL.</p>
+    </div>
+    <div class="sett-row">
+      <span class="row-title">Media Server (Ubuntu)</span>
+      <div class="field-grid">
+        <label>Name <input type="text" value="Media Server (Ubuntu)"></label>
+        <label>Device type
+          <select><option>FritzBox</option><option selected>Linux (SSH, experimental)</option><option>manual (URL)</option></select>
+        </label>
+        <label>IP address <input type="text" value="192.168.0.31"></label>
+        <label>FritzBox password / SSH password <input type="password" value="••••••••"></label>
+      </div>
+    </div>
+  </div>
+
+  <p class="pv-label"><strong>UI 3 · Settings — Schedule tab</strong> (one or more start times per weekday; the default pause applies when a device has no own value).</p>
+  <div class="pv-section">
+    <div class="sett-tabs">
+      <span class="sett-tab">Devices</span>
+      <span class="sett-tab is-active">Schedule</span>
+      <span class="sett-tab">Server</span>
+      <span class="sett-tab">Access</span>
+      <span class="sett-tab">Translation engine</span>
+    </div>
+    <div class="sett-row">
+      <span class="row-title">Automatic chain runs</span>
+      <div class="field-grid">
+        <label>Default pause between two devices (seconds) <input type="number" value="1"></label>
+      </div>
+      <div class="field-grid">
+        <label>Days
+          <span style="display:flex; gap:8px; flex-wrap:wrap">
+            <span>Mon <input type="checkbox" checked></span>
+            <span>Tue <input type="checkbox"></span>
+            <span>Wed <input type="checkbox" checked></span>
+            <span>Thu <input type="checkbox"></span>
+            <span>Fri <input type="checkbox"></span>
+            <span>Sat <input type="checkbox"></span>
+            <span>Sun <input type="checkbox"></span>
+          </span>
+        </label>
+        <label>Start times (HH:MM, comma separated) <input type="text" value="03:00, 04:30"></label>
+      </div>
+    </div>
+  </div>
+
+  <p class="pv-label"><strong>UI 4 · Settings — Access tab</strong> (public vs. local only + the web-app hint; identical to the family standard).</p>
+  <div class="pv-section">
+    <div class="sett-tabs">
+      <span class="sett-tab">Devices</span>
+      <span class="sett-tab">Schedule</span>
+      <span class="sett-tab">Server</span>
+      <span class="sett-tab is-active">Access</span>
+      <span class="sett-tab">Translation engine</span>
+    </div>
+    <div class="sett-row">
+      <span class="row-title">Access to the web UI</span>
+      <div class="field-grid" style="grid-template-columns:1fr">
+        <label style="flex-direction:row; gap:10px"><input type="radio" checked> <span><strong>Public</strong> – all interfaces. Every client in the network can open the page.</span></label>
+        <label style="flex-direction:row; gap:10px"><input type="radio"> <span><strong>Local only</strong> – only localhost / 127.0.0.1 may open the page.</span></label>
+      </div>
+              <p class="field-hint" style="margin-top:.8rem"><strong>Login</strong></p>
+        <div class="field-grid" style="grid-template-columns:1fr">
+          <label style="flex-direction:row; gap:10px"><input type="radio" name="pv-login" checked> <span><strong>Show login</strong> - default. Every visit asks for the login first.</span></label>
+          <label style="flex-direction:row; gap:10px"><input type="radio" name="pv-login"> <span><strong>Bypass login</strong> - no login: dashboard AND settings open directly.</span></label>
+        </div>
+        <p class="field-hint">Only for a trusted home network - ideally together with "Local only".</p>
+        <p class="field-hint">After a change the built-in web server restarts automatically (binding 127.0.0.1 or 0.0.0.0). Under Apache the PHP access guard enforces the setting.</p>
+    </div>
+    <div class="footer">Made with Open Code (AI) for the world</div>
+  </div>
+
+</body>
+</html>
