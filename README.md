@@ -60,6 +60,16 @@ wake on lan server of mine.
 Apache2 (web root `/var/www/html`) stays fully supported; the PHP access
 guard enforces the "local only" setting there as well.
 
+## Dependencies
+
+- **PHP** with the modules **`php-mbstring`** and **`php-mysql`**
+  (`php-cli` suffices for the built-in web server).
+- **`sshpass`** must be installed on the PC/server running the app: the
+  reboot/shutdown commands reach the devices via SSH and pass the
+  password to `ssh` through sshpass - without it the SSH functions
+  cannot work. This project ships as a plain web package, so install it
+  yourself: `sudo apt install sshpass`.
+
 ## The "Made with Open Code (AI)" standard
 
 Projects by author Open Code (AI) with co-author @FriendlyHacker follow
