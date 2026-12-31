@@ -386,7 +386,7 @@ function i18n_lt_available() {
        throttles); a FAILURE is re-checked after only 2 minutes, so a
        temporary spike is not reported as an ongoing outage for long
        (the "no service available" message). */
-    $ttl   = ($c && !empty($c['ok'])) ? 1800 : 120;
+    $ttl   = ($c && !empty($c['ok'])) ? 1800 : 20;
     if ($c && ($now - $c['t']) < $ttl) {
         return !empty($c['ok']);
     }
@@ -420,7 +420,7 @@ function i18n_mymemory_available() {
        throttles); a FAILURE is re-checked after only 2 minutes, so a
        temporary spike is not reported as an ongoing outage for long
        (the "no service available" message). */
-    $ttl   = ($c && !empty($c['ok'])) ? 1800 : 120;
+    $ttl   = ($c && !empty($c['ok'])) ? 1800 : 20;
     if ($c && ($now - $c['t']) < $ttl) {
         return !empty($c['ok']);
     }
@@ -450,7 +450,7 @@ function i18n_google_available() {
        throttles); a FAILURE is re-checked after only 2 minutes, so a
        temporary spike is not reported as an ongoing outage for long
        (the "no service available" message). */
-    $ttl   = ($c && !empty($c['ok'])) ? 1800 : 120;
+    $ttl   = ($c && !empty($c['ok'])) ? 1800 : 20;
     if ($c && ($now - $c['t']) < $ttl) {
         return !empty($c['ok']);
     }
@@ -526,6 +526,18 @@ function i18n_detect_engine() {
 /* ------------------------------------------------------------------ */
 
 function i18n_http_get($url) {
+    /* One retry on failure (standard fix 2026-11-28, first applied in
+       Open Code Contingent; applied here during the 2026-12-31 test
+       round): single DNS hiccups of MyMemory made one failed request
+       look like a complete outage. A failed GET is repeated once
+       after ~150 ms - two attempts in total. */
+    $res = i18n_http_get_once($url);
+    if (!empty($res['ok'])) { return $res; }
+    usleep(150000);
+    return i18n_http_get_once($url);
+}
+
+function i18n_http_get_once($url) {
     /* A browser-like user agent: some services answer politely only to
        a recognisable client (Google returns HTTP 429 to curl without
        one, even from browsers it stays stricter). */
@@ -534,7 +546,7 @@ function i18n_http_get($url) {
        also throttles and then needs 15 sec and more – a shorter limit
        cuts the answer off and wrongly reports "no service available".
        A dead service fails fast via the 3 sec connect timeout, and
-       failures are re-checked after just 2 minutes (see the
+       failures are re-checked after just 20 seconds (see the
        *_available functions). */
     $to = 20;
 
