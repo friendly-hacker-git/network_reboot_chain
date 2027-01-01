@@ -24,8 +24,8 @@ wake on lan server of mine.
 
 ## Features
 
-- **Device list in chain order** with live status (kontaktiert → offline →
-  warte → online, refreshed every 5 seconds like the WoL projects).
+- **Device list in chain order** with live status (contacted → offline →
+  waiting → online, refreshed every 5 seconds like the WoL projects).
 - **"Reboot chain now"** button at the very top of the page: reboots the
   whole chain, one device after the other, with the per-device pause
   (default 1 second, per device adjustable in the settings).
